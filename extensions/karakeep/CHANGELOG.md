@@ -1,5 +1,9 @@
 # Karakeep Changelog
 
+## [Custom HTTP Headers] - {PR_MERGE_DATE}
+
+- Added optional custom HTTP headers for self-hosted Karakeep instances protected by Cloudflare Access, Authelia, or another authentication proxy. Headers can be configured as a JSON object, or as `Header-Name: value` when only one header is needed. The Karakeep `Authorization` header remains managed by the extension and cannot be overridden.
+
 ## [2.4.4] - 2026-08-17
 
 - Fixed a custom title being applied to an existing bookmark even when the rest of the submission failed. Adding a bookmark whose URL is already saved renames it, and that rename now happens only after the list and tag steps have succeeded, so a failure leaves the existing bookmark untouched

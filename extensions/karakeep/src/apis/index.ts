@@ -1,6 +1,6 @@
 import { logger } from "@chrismessina/raycast-logger";
 import { ApiResponse, Backup, Bookmark, GetBookmarksParams, Highlight, List, Tag, UserStats } from "../types";
-import { getApiConfig } from "../utils/config";
+import { getApiConfig, getAuthenticatedHeaders } from "../utils/config";
 import { describeConnectionError, getConnectionErrorCode, isConnectionError } from "../utils/connection";
 import { toErrorMessage } from "../utils/toast";
 
@@ -75,7 +75,7 @@ export async function fetchWithAuth<T = unknown>(path: string, options: FetchOpt
 }
 
 async function fetchWithAuthResult<T>(path: string, options: FetchOptions = {}): Promise<FetchResult<T>> {
-  const { apiUrl, apiKey } = await getApiConfig();
+  const { apiUrl, apiKey, customHeaders } = await getApiConfig();
   const url = new URL(path, apiUrl);
   const method = options.method || "GET";
   log.log(`${method} ${path}`);
@@ -85,12 +85,11 @@ async function fetchWithAuthResult<T>(path: string, options: FetchOptions = {}):
   try {
     response = await fetch(url.toString(), {
       method,
-      headers: {
+      headers: getAuthenticatedHeaders(apiKey, customHeaders, {
         "Content-Type": "application/json",
         "User-Agent": "Raycast Extension",
-        Authorization: `Bearer ${apiKey}`,
         ...options.headers,
-      },
+      }),
       body: options.body ? JSON.stringify(options.body) : undefined,
     });
   } catch (error) {

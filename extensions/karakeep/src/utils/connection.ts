@@ -7,7 +7,7 @@
  * Everything here exists to pull that out so callers can distinguish "the server
  * said no" from "there was no server".
  */
-import { getApiConfig } from "./config";
+import { getApiConfig, getAuthenticatedHeaders } from "./config";
 
 /** Node/undici cause codes that mean the request never reached a server. */
 const CONNECTION_ERROR_CODES = new Set([
@@ -158,9 +158,9 @@ export function getPortFromUrl(apiUrl: string): string | undefined {
  */
 export async function respondsAsKarakeep(timeoutMs = 5_000): Promise<boolean> {
   try {
-    const { apiUrl, apiKey } = await getApiConfig();
+    const { apiUrl, apiKey, customHeaders } = await getApiConfig();
     const response = await fetch(new URL("/api/v1/lists", apiUrl).toString(), {
-      headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
+      headers: getAuthenticatedHeaders(apiKey, customHeaders, { Accept: "application/json" }),
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) return false;

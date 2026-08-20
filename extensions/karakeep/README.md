@@ -78,6 +78,8 @@ It is strongly recommended to [set up Karakeep with Docker](https://docs.karakee
 1. Open Raycast Preferences → Extensions → Karakeep
 2. Enter your Karakeep API URL and API key
 
+If your instance is protected by a reverse proxy, enter additional request headers in **Custom HTTP Headers** as a JSON object. For example, Cloudflare Access can be configured with `{"CF-Access-Client-Id":"...","CF-Access-Client-Secret":"..."}`. A single header can also use the simpler `X-Custom-Header: value` format. The extension sends these headers with API and preview-image requests. The Karakeep `Authorization` header is managed separately and cannot be overridden here.
+
 You can also customize default actions for link and text bookmarks, and choose which bookmark details to display (tags, description, note, summary, creation date, preview image).
 
 ## Running Karakeep locally with Docker

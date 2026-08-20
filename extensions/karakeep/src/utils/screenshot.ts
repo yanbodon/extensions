@@ -2,7 +2,7 @@ import { environment } from "@raycast/api";
 import { logger } from "@chrismessina/raycast-logger";
 import { mkdir, readdir, rename, stat, unlink, writeFile } from "fs/promises";
 import path from "path";
-import { getApiConfig } from "./config";
+import { getApiConfig, getAuthenticatedHeaders } from "./config";
 import { describeConnectionError, getConnectionErrorCode, isConnectionError } from "./connection";
 
 const log = logger.child("[Screenshot]");
@@ -51,7 +51,7 @@ async function sweepExpiredCacheEntries(imageCacheDirectory: string) {
 }
 
 export async function getScreenshot(id: string) {
-  const { apiUrl, apiKey } = await getApiConfig();
+  const { apiUrl, apiKey, customHeaders } = await getApiConfig();
   const encodedUrl = encodeURIComponent(`/api/assets/${id}`);
   const imageUrl = `${apiUrl}/_next/image?url=${encodedUrl}&w=1200&q=75`;
   const imageCacheDirectory = path.join(environment.supportPath, "preview-images");
@@ -73,10 +73,9 @@ export async function getScreenshot(id: string) {
   let response: Response;
   try {
     response = await fetch(imageUrl, {
-      headers: {
+      headers: getAuthenticatedHeaders(apiKey, customHeaders, {
         Accept: "image/png,image/jpeg;q=0.9,*/*;q=0.1",
-        Authorization: `Bearer ${apiKey}`,
-      },
+      }),
     });
   } catch (error) {
     // Previews fail silently into a placeholder, so without this a stopped

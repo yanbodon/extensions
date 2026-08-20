@@ -9,7 +9,8 @@
     "kdurek",
     "edequalsawesome",
     "chrismessina",
-    "mitsimi"
+    "mitsimi",
+    "yanbodon"
   ],
   "categories": [
     "Web"
@@ -63,6 +64,15 @@
       "title": "API Key",
       "description": "Create one in Karakeep under Settings → API Keys",
       "placeholder": "Paste your Karakeep API key",
+      "default": ""
+    },
+    {
+      "name": "customHeaders",
+      "type": "password",
+      "required": false,
+      "title": "Custom HTTP Headers",
+      "description": "Additional headers as a JSON object, or one header in the format Header-Name: value",
+      "placeholder": "X-Custom-Header: value",
       "default": ""
     },
     {
